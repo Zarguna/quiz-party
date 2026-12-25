@@ -1,184 +1,378 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QUIZ PARTY</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: white;
-  background:
-    radial-gradient(circle at 15% 20%, #803bcb 0, transparent 35%),
-    radial-gradient(circle at 85% 75%, #087eae 0, transparent 35%),
-    linear-gradient(135deg, #100b2e, #171044 55%, #090d29);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
-}
-.container { width: 100%; max-width: 850px; text-align: center; }
-.logo {
-  font-size: clamp(42px, 9vw, 76px);
-  font-weight: 1000;
-  letter-spacing: 3px;
-  background: linear-gradient(90deg,#ffdc63,#ff65b7,#8c8aff,#5df5df);
-  -webkit-background-clip: text;
-  color: transparent;
-  margin: 0;
-}
-.subtitle { color: #c9c5ed; margin: 12px 0 35px; }
-.card {
-  background: rgba(255,255,255,.09);
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 25px;
-  padding: 30px;
-  backdrop-filter: blur(15px);
-  box-shadow: 0 20px 70px #0005;
-}
-.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-button {
-  border: 0; border-radius: 15px; padding: 17px;
-  font-size: 16px; font-weight: bold; cursor: pointer;
-  transition: .2s;
-}
-button:hover { transform: translateY(-3px); filter: brightness(1.1); }
-.create { background: linear-gradient(100deg,#ff65ad,#ff9a60); color: white; }
-.join { background: linear-gradient(100deg,#6868ff,#36c8e9); color: white; }
-.secondary { background: #ffffff18; color: white; border: 1px solid #ffffff35; }
-input {
-  width: 100%; padding: 16px; margin: 12px 0;
-  border-radius: 12px; border: 1px solid #ffffff40;
-  background: #ffffff12; color: white; font-size: 17px;
-  text-align: center; outline: none;
-}
-input::placeholder { color: #c4c0dc; }
-h2 { margin-top: 0; }
-.hidden { display: none; }
-.room-code {
-  font-size: 38px; font-weight: 900; letter-spacing: 7px;
-  color: #ffdc63; margin: 18px;
-}
-.info { color: #c9c5ed; font-size: 14px; line-height: 1.7; }
-#message { color: #ffdc63; margin-top: 15px; }
-.qr {
-  background: white; padding: 12px; border-radius: 12px;
-  width: 150px; height: 150px; margin: 15px auto;
-}
-.qr img { width: 100%; height: 100%; }
-@media(max-width:550px) {
-  .buttons { grid-template-columns: 1fr; }
-  .card { padding: 22px 16px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUIZ PARTY</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+      background:
+        radial-gradient(circle at 15% 20%, #803bcb 0, transparent 35%),
+        radial-gradient(circle at 85% 75%, #087eae 0, transparent 35%),
+        linear-gradient(135deg, #100b2e, #171044 55%, #090d29);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: clamp(42px, 9vw, 76px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(
+        90deg, #ffdc63, #ff65b7, #8c8aff, #5df5df
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0;
+    }
+
+    .subtitle {
+      color: #c9c5ed;
+      margin: 12px 0 35px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 25px;
+      padding: 30px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 20px 70px #0005;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 15px;
+      padding: 17px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      margin: 5px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.1);
+    }
+
+    .create {
+      background: linear-gradient(100deg, #ff65ad, #ff9a60);
+      color: white;
+    }
+
+    .join {
+      background: linear-gradient(100deg, #6868ff, #36c8e9);
+      color: white;
+    }
+
+    .secondary {
+      background: #ffffff18;
+      color: white;
+      border: 1px solid #ffffff35;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px;
+      margin: 12px 0;
+      border-radius: 12px;
+      border: 1px solid #ffffff40;
+      background: #ffffff12;
+      color: white;
+      font-size: 17px;
+      text-align: center;
+    }
+
+    input::placeholder {
+      color: #c4c0dc;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .room-code {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 7px;
+      color: #ffdc63;
+      margin: 18px;
+    }
+
+    .info {
+      color: #c9c5ed;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    #message {
+      color: #ffdc63;
+      margin-top: 15px;
+    }
+
+    .qr {
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      width: 150px;
+      height: 150px;
+      margin: 15px auto;
+    }
+
+    .qr img {
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (max-width: 550px) {
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 22px 16px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="container">
-  <h1 class="logo">QUIZ PARTY</h1>
-  <p class="subtitle">🎮 Think fast. Play together. Become a legend!</p>
+  <main class="container">
 
-  <section class="card" id="home">
-    <h2>WELCOME TO THE PARTY!</h2>
-    <p class="info">Create a game room or join your friends.</p>
-    <div class="buttons">
-      <button class="create" onclick="createRoom()">✦ CREATE GAME</button>
-      <button class="join" onclick="showJoin()">➜ JOIN GAME</button>
-    </div>
-    <p class="info">👥 Up to 15 players · 🏆 10 questions · ⚡ 30 seconds</p>
-  </section>
+    <h1 class="logo">QUIZ PARTY</h1>
+    <p class="subtitle">
+      🎮 Think fast. Play together. Become a legend!
+    </p>
 
-  <section class="card hidden" id="room">
-    <h2>🎉 YOUR ROOM IS READY!</h2>
-    <p class="info">Share the code or invite your friends.</p>
-    <div class="room-code" id="roomCode"></div>
-    <button class="secondary" onclick="copyCode()">COPY ROOM CODE</button>
-    <p class="info">INVITE LINK</p>
-    <input id="inviteLink" readonly>
-    <button class="secondary" onclick="copyLink()">COPY INVITE LINK</button>
-    <div class="qr"><img id="qrImage" alt="Room QR Code"></div>
-    <p class="info">Scan this QR code to open the invitation.</p>
-    <p id="playerCount">👥 Players: 1 / 15</p>
-    <button class="create" onclick="startGame()">START GAME 🚀</button>
-    <button class="secondary" onclick="goHome()">BACK</button>
-    <p class="info">Demo mode: friends on other devices are not connected yet.</p>
-  </section>
+    <!-- Home Screen -->
+    <section class="card" id="home">
+      <h2>WELCOME TO THE PARTY!</h2>
+      <p class="info">Create a game room or join your friends.</p>
 
-  <section class="card hidden" id="join">
-    <h2>JOIN THE PARTY! 🎮</h2>
-    <p class="info">Enter your friend's room code.</p>
-    <input id="joinCode" maxlength="6" placeholder="ENTER ROOM CODE">
-    <input id="playerName" maxlength="18" placeholder="YOUR NAME">
-    <button class="join" onclick="joinRoom()">JOIN NOW</button>
-    <button class="secondary" onclick="goHome()">BACK</button>
-    <p id="message"></p>
-  </section>
+      <div class="buttons">
+        <button class="create" onclick="createRoom()">
+          ✦ CREATE GAME
+        </button>
 
-  <section class="card hidden" id="game">
-    <h2>🚀 GAME STARTED!</h2>
-    <p class="info">Your QUIZ PARTY game interface is coming next!</p>
-    <div class="room-code">LET'S PLAY!</div>
-    <button class="secondary" onclick="goHome()">BACK TO HOME</button>
-  </section>
-</div>
+        <button class="join" onclick="showJoin()">
+          ➜ JOIN GAME
+        </button>
+      </div>
 
-<script>
-let currentCode = "";
+      <p class="info">
+        👥 Up to 15 players · 🏆 10 questions · ⚡ 30 seconds
+      </p>
+    </section>
 
-function hideAll() {
-  ["home","room","join","game"].forEach(id =>
-    document.getElementById(id).classList.add("hidden")
-  );
-}
-function show(id) {
-  hideAll();
-  document.getElementById(id).classList.remove("hidden");
-}
-function createRoom() {
-  currentCode = Math.random().toString(36).substring(2,8).toUpperCase();
-  document.getElementById("roomCode").textContent = currentCode;
-  const link = location.href.split("?")[0] + "?room=" + currentCode;
-  document.getElementById("inviteLink").value = link;
-  document.getElementById("qrImage").src =
-    "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
-    encodeURIComponent(link);
-  show("room");
-}
-function showJoin() {
-  show("join");
-  const params = new URLSearchParams(location.search);
-  if (params.get("room")) {
-    document.getElementById("joinCode").value = params.get("room");
-  }
-}
-function joinRoom() {
-  const code = document.getElementById("joinCode").value.trim().toUpperCase();
-  const name = document.getElementById("playerName").value.trim();
-  const message = document.getElementById("message");
-  if (!code || !name) {
-    message.textContent = "Please enter your name and room code!";
-    return;
-  }
-  message.textContent =
-    "Demo mode: room joining will work after Firebase is connected.";
-}
-function copyCode() {
-  navigator.clipboard.writeText(currentCode);
-  alert("Room code copied!");
-}
-function copyLink() {
-  navigator.clipboard.writeText(document.getElementById("inviteLink").value);
-  alert("Invite link copied!");
-}
-function startGame() {
-  show("game");
-}
-function goHome() {
-  show("home");
-}
-</script>
+    <!-- Room Screen -->
+    <section class="card hidden" id="room">
+      <h2>🎉 YOUR ROOM IS READY!</h2>
+      <p class="info">Share the code or invite your friends.</p>
+
+      <div class="room-code" id="roomCode"></div>
+
+      <button class="secondary" onclick="copyCode()">
+        COPY ROOM CODE
+      </button>
+
+      <p class="info">INVITE LINK</p>
+      <input id="inviteLink" readonly>
+
+      <button class="secondary" onclick="copyLink()">
+        COPY INVITE LINK
+      </button>
+
+      <div class="qr">
+        <img id="qrImage" alt="Room invitation QR code">
+      </div>
+
+      <p class="info">Scan this QR code to open the invitation.</p>
+
+      <p id="playerCount">👥 Players: 1 / 15</p>
+
+      <button class="create" onclick="startGame()">
+        START GAME 🚀
+      </button>
+
+      <button class="secondary" onclick="goHome()">
+        BACK
+      </button>
+
+      <p class="info">
+        Demo mode: multiplayer is not connected yet.
+      </p>
+    </section>
+
+    <!-- Join Screen -->
+    <section class="card hidden" id="join">
+      <h2>JOIN THE PARTY! 🎮</h2>
+      <p class="info">Enter your friend's room code.</p>
+
+      <input
+        id="joinCode"
+        maxlength="6"
+        placeholder="ENTER ROOM CODE"
+      >
+
+      <input
+        id="playerName"
+        maxlength="18"
+        placeholder="YOUR NAME"
+      >
+
+      <button class="join" onclick="joinRoom()">
+        JOIN NOW
+      </button>
+
+      <button class="secondary" onclick="goHome()">
+        BACK
+      </button>
+
+      <p id="message"></p>
+    </section>
+
+    <!-- Game Screen -->
+    <section class="card hidden" id="game">
+      <h2>🚀 GAME STARTED!</h2>
+      <p class="info">The quiz game is coming soon!</p>
+
+      <div class="room-code">LET'S PLAY!</div>
+
+      <button class="secondary" onclick="goHome()">
+        BACK TO HOME
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    let currentCode = "";
+
+    function hideAll() {
+      ["home", "room", "join", "game"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+    }
+
+    function show(id) {
+      hideAll();
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function createRoom() {
+      currentCode = Math.random()
+        .toString(36)
+        .substring(2, 8)
+        .toUpperCase();
+
+      document.getElementById("roomCode").textContent =
+        currentCode;
+
+      const link =
+        location.origin + location.pathname + "?room=" + currentCode;
+
+      document.getElementById("inviteLink").value = link;
+
+      document.getElementById("qrImage").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
+        encodeURIComponent(link);
+
+      show("room");
+    }
+
+    function showJoin() {
+      show("join");
+
+      const params = new URLSearchParams(location.search);
+
+      if (params.get("room")) {
+        document.getElementById("joinCode").value =
+          params.get("room");
+      }
+    }
+
+    function joinRoom() {
+      const code = document.getElementById("joinCode")
+        .value.trim().toUpperCase();
+
+      const name = document.getElementById("playerName")
+        .value.trim();
+
+      const message = document.getElementById("message");
+
+      if (!code || !name) {
+        message.textContent =
+          "Please enter your name and room code!";
+        return;
+      }
+
+      message.textContent =
+        "Demo mode: connect Supabase to join real rooms.";
+    }
+
+    async function copyCode() {
+      try {
+        await navigator.clipboard.writeText(currentCode);
+        alert("Room code copied!");
+      } catch {
+        alert("Room code: " + currentCode);
+      }
+    }
+
+    async function copyLink() {
+      const link = document.getElementById("inviteLink").value;
+
+      try {
+        await navigator.clipboard.writeText(link);
+        alert("Invite link copied!");
+      } catch {
+        alert("Please copy the invite link from the text field.");
+      }
+    }
+
+    function startGame() {
+      show("game");
+    }
+
+    function goHome() {
+      show("home");
+    }
+
+    // Open the join screen when an invitation link is opened.
+    const params = new URLSearchParams(location.search);
+
+    if (params.get("room")) {
+      showJoin();
+    }
+  </script>
 </body>
 </html>
